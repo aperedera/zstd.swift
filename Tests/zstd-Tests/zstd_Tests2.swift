@@ -59,7 +59,7 @@ final class zstd_Tests2: XCTestCase {
 
   }
 
-  func test1_small_d2d_2way() {
+  func test01_small_d2d_2way() {
     let temp_fn = "small-1a.txt"
     decompressData2Data(inPath: Self.SMALL_1_COMP, outPath: temp_fn)
     XCTAssert(compareFiles(path1: temp_fn, path2: Self.SMALL_1), 
@@ -67,7 +67,7 @@ final class zstd_Tests2: XCTestCase {
     try? FileManager.default.removeItem(atPath: temp_fn)
   }
 
-  func test2_small_s2s_expand() {
+  func test02_small_s2s_expand() {
     let temp_fn = "small-1b.txt"
     decompressStream2Stream(inPath: Self.SMALL_1_COMP, outPath: temp_fn)
     XCTAssert(compareFiles(path1: temp_fn, path2: Self.SMALL_1),
@@ -75,7 +75,7 @@ final class zstd_Tests2: XCTestCase {
     try? FileManager.default.removeItem(atPath: temp_fn)
   }
 
-  func test3_small_combo_d2d_expand() {
+  func test03_small_combo_d2d_expand() {
     let temp_fn = "small-comboa.txt"
     decompressData2Data(inPath: Self.SMALL_COMBO_COMP, outPath: temp_fn)
     XCTAssert(compareFiles(path1: temp_fn, path2: Self.SMALL_COMBO),
@@ -83,7 +83,7 @@ final class zstd_Tests2: XCTestCase {
     try? FileManager.default.removeItem(atPath: temp_fn)
   }
 
-  func test4_small_combo_s2s_expand() {
+  func test04_small_combo_s2s_expand() {
     let temp_fn = "small-combob.txt"
     decompressStream2Stream(inPath: Self.SMALL_COMBO_COMP, outPath: temp_fn)
     XCTAssert(compareFiles(path1: temp_fn, path2: Self.SMALL_COMBO),
@@ -91,7 +91,7 @@ final class zstd_Tests2: XCTestCase {
     try? FileManager.default.removeItem(atPath: temp_fn)
   }
 
-  func test5_small_s2s_shrink() {
+  func test05_small_s2s_shrink() {
     let temp_fn1 = "small-1c.zst"
     let temp_fn2 = "small_1c.txt"
     compressStream2Stream(inPath: Self.SMALL_1, outPath: temp_fn1)
@@ -102,7 +102,7 @@ final class zstd_Tests2: XCTestCase {
     try? FileManager.default.removeItem(atPath: temp_fn2)
   }
 
-  func test6_large_d2d_2way() {
+  func test06_large_d2d_2way() {
     let temp_fn = "large-1a.txt"
     decompressData2Data(inPath: Self.LARGE_1_COMP, outPath: temp_fn)
     XCTAssert(compareFiles(path1: temp_fn, path2: Self.LARGE_1), 
@@ -110,7 +110,7 @@ final class zstd_Tests2: XCTestCase {
     try? FileManager.default.removeItem(atPath: temp_fn)
   }
 
-  func test7_large_s2s_expand() {
+  func test07_large_s2s_expand() {
     let temp_fn = "large-1b.txt"
     decompressStream2Stream(inPath: Self.LARGE_1_COMP, outPath: temp_fn)
     XCTAssert(compareFiles(path1: temp_fn, path2: Self.LARGE_1),
@@ -118,7 +118,7 @@ final class zstd_Tests2: XCTestCase {
     try? FileManager.default.removeItem(atPath: temp_fn)
   }
 
-  func test8_large_combo_d2d_expand() {
+  func test08_large_combo_d2d_expand() {
     let temp_fn = "large-comboa.txt"
     decompressData2Data(inPath: Self.LARGE_COMBO_COMP, outPath: temp_fn)
     XCTAssert(compareFiles(path1: temp_fn, path2: Self.LARGE_COMBO),
@@ -126,7 +126,7 @@ final class zstd_Tests2: XCTestCase {
     try? FileManager.default.removeItem(atPath: temp_fn)
   }
 
-  func test9_large_combo_s2s_expand() {
+  func test09_large_combo_s2s_expand() {
     let temp_fn = "large-combob.txt"
     decompressStream2Stream(inPath: Self.LARGE_COMBO_COMP, outPath: temp_fn)
     XCTAssert(compareFiles(path1: temp_fn, path2: Self.LARGE_COMBO),
