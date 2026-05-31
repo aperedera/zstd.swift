@@ -1,5 +1,5 @@
 import Foundation
-import zstd
+
 
   func createFile(ofSize fileSize: Int, named : String) {
     let fileURL = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent(named)
@@ -20,7 +20,7 @@ import zstd
 
   }
 
-  func compressData2Data(inPath : String, outPath : String) {
+  public func compressData2Data(inPath : String, outPath : String) {
     let sourceURL = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent(inPath)
     let dstURL = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent(outPath)
 
@@ -30,7 +30,7 @@ import zstd
     try? dataOut!.write(to: dstURL)  
   }
 
-  func compressStream2Stream(inPath : String, outPath : String) {
+  public func compressStream2Stream(inPath : String, outPath : String) {
     let sourceURL = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent(inPath)
     let dstURL = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent(outPath)
 
@@ -40,7 +40,7 @@ import zstd
     try? ZStd.compress(src: inStream!, dst: outStream!) 
   }
 
-  func decompressData2Data(inPath: String, outPath: String) {
+  public func decompressData2Data(inPath: String, outPath: String) {
     let sourceURL = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent(inPath)
     let dstURL = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent(outPath)
 
@@ -52,7 +52,7 @@ import zstd
     }
   }
 
-  func decompressStream2Stream(inPath: String, outPath: String) {
+  public func decompressStream2Stream(inPath: String, outPath: String) {
     let sourceURL = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent(inPath)
     let dstURL = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent(outPath)
 
